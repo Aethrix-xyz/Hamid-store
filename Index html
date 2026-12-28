@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Medical Store</title>
+<style>
+:root{color-scheme:light;--bg:#f4faf7;--card:#fff;--ink:#12352b;--green:#0b7a55;--line:#cfe5da}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1c18;--card:#16291f;--ink:#e6f4ee;--green:#2fa87b;--line:#2b4438}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header,main,footer{max-width:860px;margin:auto;padding:16px}
+header{display:flex;gap:10px;align-items:center;font-weight:700;font-size:20px}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.15;margin:16px 0 8px}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:8px;padding:11px 18px;font:600 15px system-ui;text-decoration:none;cursor:pointer}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+footer{border-top:1px solid var(--line);margin-top:24px}
+</style>
+</head>
+<body>
+<header>
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b7a55"/><path d="M16 8h8v8h8v8h-8v8h-8v-8H8v-8h8z" fill="#fff"/></svg>
+Your Medical Store
+</header>
+<main>
+<h1>Medicines and health care near you</h1>
+<p>Search for a product and send your enquiry on WhatsApp. Prescription medicines are given only with a valid doctor’s prescription.</p>
+<a class="btn" href="tel:+910000000000">Call the store</a>
+<h2>Products</h2>
+<input id="q" type="search" placeholder="Search products" aria-label="Search products">
+<div id="list"></div>
+<p id="none" hidden>Not listed here. Please call us to ask.</p>
+</main>
+<footer>
+<p>Address: Your street, your city<br>Timing: 9 AM to 9 PM<br>Phone: +91 00000 00000</p>
+</footer>
+<script>
+const phone='910000000000';
+const items=['Thermometer','BP monitor','Glucose test strips','First aid kit','Bandages','Hand sanitizer','Face masks','ORS sachets','Baby care products','Prescription medicines'];
+const list=document.getElementById('list');
+function show(q){
+ const found=items.filter(n=>n.toLowerCase().includes(q.toLowerCase()));
+ list.innerHTML=found.map(n=>`<div class="item"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><g transform="rotate(-45 22 22)"><rect x="6" y="14" width="32" height="16" rx="8" fill="#e4572e"/><path d="M22 14h8a8 8 0 0 1 0 16h-8z" fill="#f2c14e"/></g></svg><b>${n}</b><a class="btn" href="https://wa.me/${phone}?text=${encodeURIComponent('Hello, is this available: '+n)}">Ask</a></div>`).join('');
+ document.getElementById('none').hidden=found.length>0;
+}
+document.getElementById('q').oninput=e=>show(e.target.value);
+show('');
+</script>
+</body>
+</html>
